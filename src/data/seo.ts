@@ -21,7 +21,7 @@ export const projectSeo: SeoRoute[] = [
   {
     path: '/proyectos/fundo-castillo',
     title: 'Fundo Castillo — AgroERP · Caso de estudio | Bruno Castillo',
-    description: 'ERP agrícola con 15 módulos: labores de campo, cuaderno fitosanitario, planilla, inventario y rentabilidad. PWA offline con Angular, Spring Boot y PostgreSQL.',
+    description: 'ERP agrícola con 25 módulos: labores, cuaderno fitosanitario, pesaje de camiones, planilla, inventario y rentabilidad. PWA offline con Angular, Spring Boot y PostgreSQL.',
     image: '/og/fundo-castillo.jpg',
   },
 ];
