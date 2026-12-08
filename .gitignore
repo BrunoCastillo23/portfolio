@@ -12,8 +12,22 @@ desktop.ini
 
 # Variables de entorno — NUNCA subir al repo
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Secretos y llaves
+*.pem
+*.key
+*.p12
+
+# Cloudflare (wrangler) y reportes locales
+.wrangler/
+.lighthouseci/
+
+# Configuración local de herramientas (Claude Code)
+.claude/
 
 # Logs
 *.log

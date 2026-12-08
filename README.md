@@ -104,4 +104,3 @@ Lighthouse CI (rendimiento, accesibilidad, buenas prácticas y SEO) sobre el sit
 - **Email:** castillobruno0104@gmail.com
 - **LinkedIn:** [bruno-castillo-robles](https://www.linkedin.com/in/bruno-castillo-robles)
 - **GitHub:** [@BrunoCastillo23](https://github.com/BrunoCastillo23)
-- **Teléfono:** +51 912 293 737
