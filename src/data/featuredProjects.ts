@@ -12,6 +12,9 @@ import fundoInsumos      from '../assets/proyectos/fundo-castillo/insumos.webp';
 import fundoAsistencia   from '../assets/proyectos/fundo-castillo/asistencia.webp';
 import fundoPlanilla     from '../assets/proyectos/fundo-castillo/planilla.webp';
 import fundoRentab       from '../assets/proyectos/fundo-castillo/rentabilidad.webp';
+import fundoHerramientas from '../assets/proyectos/fundo-castillo/herramientas.webp';
+import fundoImportar     from '../assets/proyectos/fundo-castillo/importar.webp';
+import fundoExportar     from '../assets/proyectos/fundo-castillo/exportar.webp';
 import fundoMovil        from '../assets/proyectos/fundo-castillo/movil-asistencia.webp';
 import fundoMovilPesaje  from '../assets/proyectos/fundo-castillo/movil-pesaje.webp';
 
@@ -166,7 +169,7 @@ export const featuredProjects: FeaturedProject[] = [
     ],
     stats: [
       { value: '25', label: { es: 'Módulos de negocio', en: 'Business modules' } },
-      { value: '770+', label: { es: 'Pruebas automatizadas', en: 'Automated tests' } },
+      { value: '950+', label: { es: 'Pruebas automatizadas', en: 'Automated tests' } },
       { value: 'PWA', label: { es: 'Funciona sin internet', en: 'Works offline' } },
       { value: '24/7', label: { es: 'En producción con HTTPS y respaldos', en: 'In production with HTTPS and backups' } },
     ],
@@ -180,14 +183,14 @@ export const featuredProjects: FeaturedProject[] = [
       { icon: Trees, name: { es: 'Fundos y lotes', en: 'Farms & plots' }, desc: { es: 'Fundos propios o alquilados con cuota anual, contrato y renovación; hectáreas y lotes.', en: 'Owned or leased farms with annual fee, lease contract and renewal; hectares and plots.' } },
       { icon: Sprout, name: { es: 'Cultivos y variedades', en: 'Crops & varieties' }, desc: { es: 'Cultivos, variedades y número de plantas por variedad en cada lote.', en: 'Crops, varieties and plant count per variety in each plot.' } },
       { icon: CalendarDays, name: { es: 'Planificación', en: 'Planning' }, desc: { es: 'Programa, reprograma o cancela labores y ejecútalas con el formulario ya lleno.', en: 'Schedule, reschedule or cancel tasks and run them with the form prefilled.' } },
-      { icon: Tractor, name: { es: 'Labores de campo', en: 'Field work' }, desc: { es: '14 tipos de labor más los que crea el dueño; labores de varios días y rendimiento de fumigación.', en: '14 task types plus the owner\'s custom ones; multi-day tasks and spraying performance.' } },
+      { icon: Tractor, name: { es: 'Labores de campo', en: 'Field work' }, desc: { es: '14 tipos de labor más los que crea el dueño; labores de varios días, herramientas usadas y rendimiento de fumigación.', en: '14 task types plus the owner\'s custom ones; multi-day tasks, tools used and spraying performance.' } },
       { icon: BookOpen, name: { es: 'Cuaderno fitosanitario', en: 'Phytosanitary log' }, desc: { es: 'Registro SENASA, carencia y reingreso; hoja en PDF para la certificadora y Excel.', en: 'SENASA registry, pre-harvest and re-entry intervals; PDF sheet for the certifier and Excel.' } },
       { icon: Truck, name: { es: 'Pesaje y venta de camiones', en: 'Truck weighing & sales' }, desc: { es: 'Acuerdos con precio por calidad, pesadas por jaba con tara, cobros y salida; PDF y WhatsApp.', en: 'Deals with price per quality, crate weighings with tare, collections and dispatch; PDF and WhatsApp.' } },
-      { icon: Users, name: { es: 'Trabajadores y asistencia', en: 'Workers & attendance' }, desc: { es: 'Personal en varios fundos; asistencia ligada a la labor y faltas con motivo y evidencia.', en: 'Staff across farms; attendance tied to the task and absences with reason and evidence.' } },
+      { icon: Users, name: { es: 'Trabajadores y asistencia', en: 'Workers & attendance' }, desc: { es: 'Personal en varios fundos; asistencia por labor donde solo se marcan las excepciones, y faltas con motivo y evidencia.', en: 'Staff across farms; attendance grouped by task where only exceptions are marked, plus absences with reason and evidence.' } },
       { icon: Wallet, name: { es: 'Planilla semanal', en: 'Weekly payroll' }, desc: { es: 'Jornal o sueldo fijo, adelantos, pagos en efectivo o Yape y boletas impresas.', en: 'Daily or fixed wage, advances, cash or Yape payments and printed pay slips.' } },
       { icon: Package, name: { es: 'Inventario', en: 'Inventory' }, desc: { es: 'Insumos a costo promedio, producto "en aplicación", materiales y alertas de stock.', en: 'Inputs at average cost, "in application" product, materials and low-stock alerts.' } },
       { icon: TrendingUp, name: { es: 'Costos y rentabilidad', en: 'Costs & profitability' }, desc: { es: 'Costo por hectárea y por kg, presupuesto por lote y cierre de campaña.', en: 'Cost per hectare and per kg, budget per plot and season close.' } },
-      { icon: ChartColumn, name: { es: 'Finanzas y cuentas por pagar', en: 'Finance & payables' }, desc: { es: 'Ingresos, gastos, deudas con proveedores, compradores y jabas prestadas.', en: 'Income, expenses, supplier debts, buyers and lent crates.' } },
+      { icon: ChartColumn, name: { es: 'Finanzas y cuentas por pagar', en: 'Finance & payables' }, desc: { es: 'Ingresos, gastos, deudas con proveedores, compradores y jabas prestadas; exporta a Excel y PDF por rango de fechas.', en: 'Income, expenses, supplier debts, buyers and lent crates; Excel and PDF export by date range.' } },
       { icon: Bell, name: { es: 'Avisos y auditoría', en: 'Alerts & audit log' }, desc: { es: 'Notificaciones push, mensajes de la web, usuarios e historial de cada cambio.', en: 'Push notifications, website messages, users and a history of every change.' } },
     ],
     highlights: [
@@ -195,12 +198,14 @@ export const featuredProjects: FeaturedProject[] = [
       { es: 'Reglas de negocio reales en el servidor: al fumigar se descuenta el stock (si un producto no alcanza, no se guarda nada), la cosecha y los camiones se bloquean durante la carencia y un fundo alquilado sin renovar pasa a solo lectura.', en: 'Real business rules on the server: spraying deducts stock (nothing is saved if a product runs short), harvest and trucks are blocked during the pre-harvest interval, and a leased farm that is not renewed becomes read-only.' },
       { es: 'Permisos denegados por defecto: un endpoint nuevo nace cerrado para el operador y una prueba recorre todos los endpoints; las respuestas se arman según el rol para no enviar precios ni sueldos.', en: 'Deny-by-default permissions: a new endpoint is closed to the operator until opened, and a test walks every endpoint; responses are built per role so prices and wages are never sent.' },
       { es: 'Seguridad: sesión en cookie HttpOnly con JWT, bloqueo por intentos fallidos, auditoría de cambios, CSP estricta y una revisión automática diaria del servidor.', en: 'Security: HttpOnly cookie session with JWT, lockout after failed attempts, change auditing, strict CSP and an automated daily server security check.' },
-      { es: 'Calidad: 33 migraciones versionadas con Flyway y más de 770 pruebas (JUnit, Testcontainers con PostgreSQL real, Vitest y Playwright) que corren en cada Pull Request.', en: 'Quality: 33 versioned Flyway migrations and 770+ tests (JUnit, Testcontainers with real PostgreSQL, Vitest and Playwright) running on every Pull Request.' },
+      { es: 'Calidad: 37 migraciones versionadas con Flyway y más de 950 pruebas (JUnit, Testcontainers con PostgreSQL real, Vitest y Playwright) que corren en cada Pull Request.', en: 'Quality: 37 versioned Flyway migrations and 950+ tests (JUnit, Testcontainers with real PostgreSQL, Vitest and Playwright) running on every Pull Request.' },
       { es: 'Infraestructura en un VPS con Docker Compose y Caddy (HTTPS automático); despliegue con GitHub Actions, monitoreo cada 15 minutos y respaldos cifrados con prueba de restauración mensual.', en: 'Infrastructure on a VPS with Docker Compose and Caddy (automatic HTTPS); GitHub Actions deployment, uptime checks every 15 minutes and encrypted backups with a monthly restore test.' },
+      { es: 'Carga inicial desde Excel (trabajadores, insumos, lotes, materiales y compradores) con vista previa: si una fila tiene un error no se guarda nada. Las exportaciones quedan en la auditoría.', en: 'Initial data load from Excel (workers, inputs, plots, materials and buyers) with a preview: if any row has an error, nothing is saved. Exports are recorded in the audit log.' },
+      { es: 'Páginas públicas de privacidad, cookies y términos enlazadas desde la web y el formulario de contacto.', en: 'Public privacy, cookies and terms pages linked from the website and the contact form.' },
     ],
     tech: [
       { group: { es: 'Frontend', en: 'Frontend' }, items: ['Angular 21', 'TypeScript', 'Angular Material', 'RxJS', 'Service Worker (PWA)', 'IndexedDB', 'Web Push'] },
-      { group: { es: 'Backend', en: 'Backend' }, items: ['Java 21', 'Spring Boot 4', 'Spring Security 7', 'JWT', 'Spring Data JPA', 'Hibernate 7', 'Flyway'] },
+      { group: { es: 'Backend', en: 'Backend' }, items: ['Java 21', 'Spring Boot 4', 'Spring Security 7', 'JWT', 'Spring Data JPA', 'Hibernate 7', 'Flyway', 'Apache POI'] },
       { group: { es: 'Base de datos', en: 'Database' }, items: ['PostgreSQL 16'] },
       { group: { es: 'DevOps y calidad', en: 'DevOps & quality' }, items: ['Docker Compose', 'Caddy', 'GitHub Actions', 'Cloudflare R2', 'JUnit', 'Testcontainers', 'Vitest', 'Playwright'] },
     ],
@@ -210,12 +215,15 @@ export const featuredProjects: FeaturedProject[] = [
       { src: fundoDashboard,   caption: { es: 'Dashboard con labores programadas, cobros pendientes, stock y tendencias', en: 'Dashboard with scheduled tasks, pending collections, stock and trends' } },
       { src: fundoPlanif,      caption: { es: 'Planificación de labores por lote', en: 'Field task planning by plot' } },
       { src: fundoLabores,     caption: { es: 'Registro de labores de campo', en: 'Field work log' } },
+      { src: fundoHerramientas, caption: { es: 'Herramientas usadas en cada labor', en: 'Tools used on each task' } },
       { src: fundoCuaderno,    caption: { es: 'Cuaderno de campo fitosanitario con hoja para la certificadora', en: 'Phytosanitary field log with a sheet for the certifier' } },
       { src: fundoPesaje,      caption: { es: 'Pesaje de camiones: pesadas por jaba, tara, neto y monto', en: 'Truck weighing: crate weighings, tare, net weight and amount' } },
-      { src: fundoAsistencia,  caption: { es: 'Asistencia diaria ligada a la labor del día', en: 'Daily attendance tied to the day\'s task' } },
+      { src: fundoAsistencia,  caption: { es: 'Asistencia diaria agrupada por labor', en: 'Daily attendance grouped by task' } },
       { src: fundoPlanilla,    caption: { es: 'Planilla semanal con adelantos y pagos en efectivo o Yape', en: 'Weekly payroll with advances and cash or Yape payments' } },
       { src: fundoInsumos,     caption: { es: 'Inventario de insumos con carencia, stock mínimo y producto en aplicación', en: 'Input inventory with pre-harvest interval, minimum stock and in-application product' } },
       { src: fundoRentab,      caption: { es: 'Costos y rentabilidad por lote', en: 'Costs and profitability per plot' } },
+      { src: fundoImportar,    caption: { es: 'Carga desde Excel con revisión antes de guardar', en: 'Excel import with a check before saving' } },
+      { src: fundoExportar,    caption: { es: 'Exportar a Excel o PDF por rango de fechas', en: 'Export to Excel or PDF by date range' } },
       { src: fundoMovil,       caption: { es: 'Asistencia desde el celular del operador', en: 'Attendance from the operator\'s phone' }, mobile: true },
       { src: fundoMovilPesaje, caption: { es: 'Pesaje de camiones desde el celular', en: 'Truck weighing from a phone' }, mobile: true },
     ],
