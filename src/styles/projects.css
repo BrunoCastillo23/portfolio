@@ -119,7 +119,7 @@
 .pd-tech__group { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); padding: 18px; }
 .pd-tag { font-size: 12px; padding: 5px 10px; }
 
-.pd-video { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 10; background: #2b3a2e; border: 1px solid var(--border2); border-radius: 12px; }
+.pd-video { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; background: #2b3a2e; border: 1px solid var(--border2); border-radius: 12px; }
 .pd-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
 .pd-shot {
   display: flex; flex-direction: column; padding: 0; cursor: zoom-in; text-align: left;

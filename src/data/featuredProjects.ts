@@ -148,7 +148,7 @@ export const featuredProjects: FeaturedProject[] = [
     href: 'https://fundocastillo.brunocastillo.dev/',
     logo: fundoLogo,
     cover: fundoCover,
-    video: { src: fundoDemo, note: { es: 'Recorrido de 3 minutos grabado en local con datos inventados: el dueño en la computadora y el operador en el celular, también sin señal. Sin audio, con rótulos.', en: '3-minute walkthrough recorded locally with made-up data: the owner on desktop and the operator on a phone, including offline. No audio; captions in Spanish.' } },
+    video: { src: fundoDemo, note: { es: 'Recorrido de poco más de 3 minutos, en 1080p, grabado en local con datos inventados: el dueño en la computadora y el operador en el celular, también sin señal. Sin audio, con rótulos.', en: 'Walkthrough of just over 3 minutes, in 1080p, recorded locally with made-up data: the owner on desktop and the operator on a phone, including offline. No audio; captions in Spanish.' } },
     context: { es: 'Proyecto propio · En producción', en: 'Own project · In production' },
     role:    { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' },
     period:  { es: 'Jul 2026 – Actualidad', en: 'Jul 2026 – Present' },
