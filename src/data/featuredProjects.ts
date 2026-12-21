@@ -15,6 +15,7 @@ import fundoRentab       from '../assets/proyectos/fundo-castillo/rentabilidad.w
 import fundoHerramientas from '../assets/proyectos/fundo-castillo/herramientas.webp';
 import fundoImportar     from '../assets/proyectos/fundo-castillo/importar.webp';
 import fundoExportar     from '../assets/proyectos/fundo-castillo/exportar.webp';
+import fundoDemo         from '../assets/proyectos/fundo-castillo/demo.mp4';
 import fundoMovil        from '../assets/proyectos/fundo-castillo/movil-asistencia.webp';
 import fundoMovilPesaje  from '../assets/proyectos/fundo-castillo/movil-pesaje.webp';
 
@@ -38,6 +39,7 @@ export interface FeaturedProject {
   href: string;         // enlace a la plataforma en producción
   repo?: string;        // repositorio público (si lo hay)
   logo: string;          // logo de la institución / marca (cabecera del caso de estudio)
+  video?: { src: string; note: L };  // recorrido grabado de la aplicación
   cover: string;        // versión liviana (960 px) para card y portada
   context: L;           // "Proyecto propio", "Prácticas pre profesionales · UNJFSC"
   role: L;
@@ -146,6 +148,7 @@ export const featuredProjects: FeaturedProject[] = [
     href: 'https://fundocastillo.brunocastillo.dev/',
     logo: fundoLogo,
     cover: fundoCover,
+    video: { src: fundoDemo, note: { es: 'Recorrido de 3 minutos grabado en local con datos inventados: el dueño en la computadora y el operador en el celular, también sin señal. Sin audio, con rótulos.', en: '3-minute walkthrough recorded locally with made-up data: the owner on desktop and the operator on a phone, including offline. No audio; captions in Spanish.' } },
     context: { es: 'Proyecto propio · En producción', en: 'Own project · In production' },
     role:    { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' },
     period:  { es: 'Jul 2026 – Actualidad', en: 'Jul 2026 – Present' },

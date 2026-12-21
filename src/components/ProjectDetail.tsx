@@ -121,6 +121,16 @@ const ProjectDetail: React.FC<{ project: FeaturedProject }> = ({ project: p }) =
         </div>
       </section>
 
+      {p.video && (
+        <section className="pd-section">
+          <div className="wrap">
+            <h2 className="pd-h2">{lang === 'es' ? 'Demostración en video' : 'Video demo'}</h2>
+            <p className="pd-note">{p.video.note[lang]}</p>
+            <video className="pd-video" src={p.video.src} poster={p.cover} controls playsInline preload="none" />
+          </div>
+        </section>
+      )}
+
       {/* ── Problema ── */}
       <section className="pd-section">
         <div className="wrap pd-split">
