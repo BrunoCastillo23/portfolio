@@ -147,7 +147,7 @@ const jobs: Job[] = [
       { name: 'Effetha',        logo: logoEffetha },
       { name: 'Kare Salud',     logo: logoKare    },
       { name: 'PV Electrónica', logo: logoPV      },
-      { name: 'Ticor Perú',     logo: logoTicorp  },
+      { name: 'Ticorp Perú',     logo: logoTicorp  },
       { name: 'Sergenind',      logo: logoSerg    },
     ],
   },

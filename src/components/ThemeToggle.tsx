@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLang } from '../context/LangContext';
 
 // ── Icono sol ──────────────────────────────────────────
 const SunIcon = () => (
@@ -23,6 +24,7 @@ const MoonIcon = () => (
 );
 
 const ThemeToggle: React.FC = () => {
+  const { lang } = useLang();
   const [dark, setDark] = useState(true);
 
   // Aplica el tema al montar
@@ -44,8 +46,10 @@ const ThemeToggle: React.FC = () => {
     <button
       className="theme-toggle"
       onClick={toggle}
-      aria-label={dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-      title={dark ? 'Modo claro' : 'Modo oscuro'}
+      aria-label={lang === 'es'
+        ? (dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro')
+        : (dark ? 'Switch to light mode' : 'Switch to dark mode')}
+      title={lang === 'es' ? (dark ? 'Modo claro' : 'Modo oscuro') : (dark ? 'Light mode' : 'Dark mode')}
     >
       <span className={`theme-toggle__icon${dark ? ' active' : ''}`}><MoonIcon /></span>
       <span className={`theme-toggle__icon${!dark ? ' active' : ''}`}><SunIcon /></span>

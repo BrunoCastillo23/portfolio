@@ -27,7 +27,7 @@ const logoStyleMap: Record<string, React.CSSProperties> = {
 interface Project {
   name: string;
   url: string;
-  href: string;
+  href?: string;        // sin enlace si el sitio ya no está en línea
   desc: { es: string; en: string };
   tags: string[];
 }
@@ -38,8 +38,8 @@ const projectsData: Project[] = [
     url: 'effetha.com',
     href: 'https://effetha.com',
     desc: {
-      es: 'Landing Page Horizontal realizada por la misma empresa Effetha. Desarrollada con WordPress, HTML5, CSS3, JavaScript y PHP.',
-      en: 'Horizontal Landing Page made by Effetha itself. Built with WordPress, HTML5, CSS3, JavaScript and PHP.',
+      es: 'Landing page de una agencia de comunicación y servicios lingüísticos. Hecha por el equipo de Effetha.',
+      en: 'Landing page for a communications and language services agency. Built by the Effetha team.',
     },
     tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
   },
@@ -48,8 +48,8 @@ const projectsData: Project[] = [
     url: 'consigueventas.com',
     href: 'https://consigueventas.com',
     desc: {
-      es: 'Multipage realizada por la misma empresa Consigue Ventas. Desarrollada con WordPress, HTML5, CSS3, JavaScript y PHP.',
-      en: 'Multipage site made by Consigue Ventas itself. Built with WordPress, HTML5, CSS3, JavaScript and PHP.',
+      es: 'Sitio de varias páginas de una agencia de marketing digital. Hecho por el equipo de Consigue Ventas.',
+      en: 'Multi-page site for a digital marketing agency. Built by the Consigue Ventas team.',
     },
     tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
   },
@@ -58,18 +58,17 @@ const projectsData: Project[] = [
     url: 'ticorperu.net',
     href: 'https://ticorperu.net',
     desc: {
-      es: 'Multipage realizada por Consigue Ventas. Desarrollada con WordPress, HTML5, CSS3, JavaScript y PHP.',
-      en: 'Multipage site made by Consigue Ventas. Built with WordPress, HTML5, CSS3, JavaScript and PHP.',
+      es: 'Sitio de varias páginas de una empresa de aire acondicionado.',
+      en: 'Multi-page site for an air conditioning company.',
     },
     tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
   },
   {
     name: 'Kare Salud Renal',
     url: 'karesaludrenal.com',
-    href: 'https://karesaludrenal.com',
     desc: {
-      es: 'Landing Page Vertical realizada por Consigue Ventas. Desarrollada con WordPress, HTML5, CSS3, JavaScript y PHP.',
-      en: 'Vertical Landing Page made by Consigue Ventas. Built with WordPress, HTML5, CSS3, JavaScript and PHP.',
+      es: 'Landing page de un servicio de salud renal. El sitio ya no está en línea.',
+      en: 'Landing page for a kidney care service. The site is no longer online.',
     },
     tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
   },
@@ -78,8 +77,8 @@ const projectsData: Project[] = [
     url: 'pvelectronica.com.pe',
     href: 'https://pvelectronica.com.pe/',
     desc: {
-      es: 'Multipage realizada por Consigue Ventas. Desarrollada con WordPress, HTML5, CSS3, JavaScript y PHP.',
-      en: 'Multipage site made by Consigue Ventas. Built with WordPress, HTML5, CSS3, JavaScript and PHP.',
+      es: 'Sitio de varias páginas de una empresa de videovigilancia y seguridad.',
+      en: 'Multi-page site for a video surveillance and security company.',
     },
     tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
   },
@@ -88,8 +87,8 @@ const projectsData: Project[] = [
     url: 'sergenind.com',
     href: 'https://sergenind.com',
     desc: {
-      es: 'Multipage realizada por Consigue Ventas. Desarrollada con WordPress, HTML5, CSS3, JavaScript y PHP.',
-      en: 'Multipage site made by Consigue Ventas. Built with WordPress, HTML5, CSS3, JavaScript and PHP.',
+      es: 'Sitio de varias páginas de una empresa de servicios generales: agua potable, desagüe y soporte técnico.',
+      en: 'Multi-page site for a general services company: drinking water, drainage and technical support.',
     },
     tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
   },
@@ -130,7 +129,7 @@ const Projects: React.FC = () => {
                   <div className="dot dot--g" />
                   <span className="proj-card__url">{proj.url}</span>
                 </div>
-                <img src={proj.cover} alt={`Captura de ${proj.name}`} className="featured-card__img" loading="lazy" />
+                <img src={proj.cover} alt={lang === 'es' ? `Captura de ${proj.name}` : `Screenshot of ${proj.name}`} className="featured-card__img" loading="lazy" />
               </div>
               <div className="featured-card__body">
                 <div className="proj-card__company">{proj.context[lang]}</div>
@@ -159,12 +158,12 @@ const Projects: React.FC = () => {
         </p>
 
         <div className="projects__grid">
-          {projectsData.map((proj) => (
-            <a
+          {projectsData.map((proj) => {
+            const Card = proj.href ? 'a' : 'div';
+            return (
+            <Card
               key={proj.name}
-              href={proj.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(proj.href ? { href: proj.href, target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="proj-card"
             >
               <div className="proj-card__preview">
@@ -194,12 +193,15 @@ const Projects: React.FC = () => {
                     <span key={tag} className="tag">{tag}</span>
                   ))}
                 </div>
-                <div className="proj-card__link">
-                  {t.projects.see} <ExternalIcon />
-                </div>
+                {proj.href && (
+                  <div className="proj-card__link">
+                    {t.projects.see} <ExternalIcon />
+                  </div>
+                )}
               </div>
-            </a>
-          ))}
+            </Card>
+            );
+          })}
         </div>
       </div>
     </section>

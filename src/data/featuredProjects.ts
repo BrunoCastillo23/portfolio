@@ -54,6 +54,7 @@ export interface FeaturedProject {
   tech: { group: L; items: string[] }[];
   cardTags: string[];
   gallery: { src: string; caption: L; mobile?: boolean }[];
+  team?: { name: string; role: L; linkedin?: string }[];
 }
 
 export const featuredProjects: FeaturedProject[] = [
@@ -137,6 +138,13 @@ export const featuredProjects: FeaturedProject[] = [
       { src: pppPasantia,   caption: { es: 'Pasantía: consulta de la empresa por RUC', en: 'Internship: company lookup by RUC' } },
       { src: pppTitPanel,   caption: { es: 'Panel del docente titular', en: 'Lead professor dashboard' } },
       { src: pppTitConfig,  caption: { es: 'Configuración de etapas y requisitos del ciclo', en: 'Term stages and requirements configuration' } },
+    ],
+    team: [
+      { name: 'Jean Piers Smith Fernández Pardo', role: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' }, linkedin: 'https://www.linkedin.com/in/jeans-fp15/' },
+      { name: 'Yefferson Marcelo Quiñonez Espinoza', role: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' }, linkedin: 'https://www.linkedin.com/in/yefferson-qui%C3%B1onez-60b159286/' },
+      { name: 'Aldo Juan Rios Chaccara', role: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' }, linkedin: 'https://www.linkedin.com/in/aldo-rios-chaccara-5506093b9/' },
+      { name: 'Mirko Fabrizio Torres Díaz', role: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' }, linkedin: 'https://www.linkedin.com/in/mirko-torres-diaz-885773376/' },
+      { name: 'Renzo Eddye Villavicencio Romero', role: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' } },
     ],
   },
 

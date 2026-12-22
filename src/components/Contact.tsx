@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
 import { useLang } from '../context/LangContext';
 import Turnstile from './Turnstile';
@@ -71,6 +71,9 @@ const Contact: React.FC = () => {
     message:    '',
   });
 
+  // Al cambiar de idioma se limpian los errores escritos en el anterior
+  useEffect(() => { setErrors({}); }, [lang]);
+
   // Links con labels traducidos
   const allLinks = [
     { icon: 'phone'    as const, label: lang === 'es' ? 'WhatsApp / Llamada'  : 'WhatsApp / Call',    value: '+51 912 293 737',             href: 'tel:+51912293737' },
@@ -92,7 +95,7 @@ const Contact: React.FC = () => {
     const { allowed, minutesLeft: ml } = checkRateLimit();
     if (!allowed) { setMinutesLeft(ml); setStatus('rate_limited'); return; }
 
-    const { valid, errors: validationErrors } = validateForm(form);
+    const { valid, errors: validationErrors } = validateForm(form, lang);
     if (!valid) { setErrors(validationErrors); return; }
 
     setStatus('sending');

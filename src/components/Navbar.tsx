@@ -45,7 +45,7 @@ const Navbar: React.FC<{ isHome?: boolean }> = ({ isHome = true }) => {
   const closeMenu = () => setMenuOpen(false);
 
   const LangBtn = () => (
-    <button className="lang-toggle" onClick={toggleLang} title="Cambiar idioma">
+    <button className="lang-toggle" onClick={toggleLang} title={lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'}>
       <span className={lang === 'es' ? 'lang-toggle__opt lang-toggle__opt--active' : 'lang-toggle__opt'}>ES</span>
       <span className="lang-toggle__sep">|</span>
       <span className={lang === 'en' ? 'lang-toggle__opt lang-toggle__opt--active' : 'lang-toggle__opt'}>EN</span>
@@ -95,7 +95,9 @@ const Navbar: React.FC<{ isHome?: boolean }> = ({ isHome = true }) => {
           <button
             className={`nav__hamburger${menuOpen ? ' open' : ''}`}
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={lang === 'es'
+              ? (menuOpen ? 'Cerrar menú' : 'Abrir menú')
+              : (menuOpen ? 'Close menu' : 'Open menu')}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
           >
