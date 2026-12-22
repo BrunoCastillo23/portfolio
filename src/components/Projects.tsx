@@ -6,7 +6,6 @@ import { linkTo } from '../router';
 import logoEffetha       from '../assets/marcas/Effetha.svg';
 import logoCV            from '../assets/marcas/ConsigueVentas.svg';
 import logoTicorp        from '../assets/marcas/Ticorp.webp';
-import logoKare          from '../assets/marcas/Kare.svg';
 import logoPVElectronica from '../assets/marcas/PVElectronica.svg';
 import logoSergenind     from '../assets/marcas/Sergenind.svg';
 
@@ -14,7 +13,6 @@ const logoMap: Record<string, string> = {
   'effetha.com':          logoEffetha,
   'consigueventas.com':   logoCV,
   'ticorperu.net':        logoTicorp,
-  'karesaludrenal.com':   logoKare,
   'pvelectronica.com.pe': logoPVElectronica,
   'sergenind.com':        logoSergenind,
 };
@@ -60,15 +58,6 @@ const projectsData: Project[] = [
     desc: {
       es: 'Sitio de varias páginas de una empresa de aire acondicionado.',
       en: 'Multi-page site for an air conditioning company.',
-    },
-    tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
-  },
-  {
-    name: 'Kare Salud Renal',
-    url: 'karesaludrenal.com',
-    desc: {
-      es: 'Landing page de un servicio de salud renal. El sitio ya no está en línea.',
-      en: 'Landing page for a kidney care service. The site is no longer online.',
     },
     tags: ['WordPress', 'HTML5', 'CSS3', 'JavaScript', 'PHP'],
   },
