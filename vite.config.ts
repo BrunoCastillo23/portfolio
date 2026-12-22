@@ -49,7 +49,7 @@ function seoPages(): Plugin {
           path: `/notas/${n.slug}`,
           title: `${n.title.es} | Bruno Castillo`,
           description: n.summary.es,
-          image: `/og/${n.project.slug}.jpg`,
+          image: projectSeo.find((p) => p.path === `/proyectos/${n.project.slug}`)?.image ?? '/og/home.jpg',
           type: 'article' as const,
         })),
       ]
