@@ -23,6 +23,14 @@ const GitHubIcon: React.FC = () => (
   </svg>
 );
 
+const LinkedInIcon: React.FC = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+    <rect x="2" y="9" width="4" height="12"/>
+    <circle cx="4" cy="4" r="2"/>
+  </svg>
+);
+
 const ProjectDetail: React.FC<{ project: FeaturedProject }> = ({ project: p }) => {
   const { lang, t } = useLang();
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -102,7 +110,7 @@ const ProjectDetail: React.FC<{ project: FeaturedProject }> = ({ project: p }) =
               <div className="dot dot--r" /><div className="dot dot--y" /><div className="dot dot--g" />
               <span className="proj-card__url">{p.url}</span>
             </div>
-            <img src={p.cover} alt="" width={960} height={600} fetchPriority="high" />
+            <img src={p.gallery[0].src} alt="" width={1440} height={900} fetchPriority="high" />
           </button>
         </div>
       </header>
@@ -228,6 +236,29 @@ const ProjectDetail: React.FC<{ project: FeaturedProject }> = ({ project: p }) =
           </div>
         </div>
       </section>
+
+      {/* ── Equipo ── */}
+      {p.team && (
+        <section className="pd-section">
+          <div className="wrap">
+            <h2 className="pd-h2">{t.detail.team}</h2>
+            <ul className="pd-team">
+              {p.team.map((m) => (
+                <li key={m.name} className="pd-card pd-card--compact pd-member">
+                  <div className="pd-card__title">{m.name}</div>
+                  <p className="pd-member__role">{m.role[lang]}</p>
+                  {m.linkedin && (
+                    <a href={m.linkedin} target="_blank" rel="noopener noreferrer"
+                       className="pd-member__link" aria-label={`LinkedIn: ${m.name}`}>
+                      <LinkedInIcon /> LinkedIn
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ── CTA ── */}
       <section className="pd-section">

@@ -17,7 +17,7 @@ export const translations = {
     hero: {
       available:  'Disponible para proyectos',
       roles:      ['Full Stack Developer','Java & Spring Boot Developer','Angular Developer','React Developer'],
-      desc:       'Desarrollo soluciones de software completas, desde interfaces de usuario hasta APIs robustas, con todo tipo de tecnologías, para construir productos que generan resultados reales.',
+      desc:       'Desarrollo soluciones de software completas, desde interfaces en Angular y React hasta APIs en Java con Spring Boot y Laravel, para construir productos que generan resultados reales.',
       seeProjects:'Ver proyectos',
       downloadCV: 'Descargar CV',
       cvFile:     '/CV_Bruno_Castillo_Robles.pdf',
@@ -62,7 +62,7 @@ export const translations = {
       featured:   'Plataformas destacadas',
       caseStudy:  'Ver caso de estudio',
       clients:    'Sitios web para clientes',
-      clientsSub: 'Sitios desarrollados y mantenidos para empresas reales dentro de',
+      clientsSub: 'Sitios de empresas reales en los que trabajé como parte de',
     },
     // Página de detalle de proyecto
     detail: {
@@ -76,6 +76,7 @@ export const translations = {
       modules:    'Módulos principales',
       highlights: 'Arquitectura y buenas prácticas',
       tech:       'Tecnologías',
+      team:       'Equipo de desarrollo',
       gallery:    'Capturas de la plataforma',
       galleryNote:'Capturas tomadas con datos de demostración.',
       ctaTitle:   '¿Necesitas una plataforma como esta?',
@@ -152,7 +153,7 @@ export const translations = {
     hero: {
       available:  'Available for projects',
       roles:      ['Full Stack Developer','Java & Spring Boot Developer','Angular Developer','React Developer'],
-      desc:       'I build complete software solutions, from user interfaces to robust APIs, with all kinds of technologies, to create products that deliver real results.',
+      desc:       'I build complete software solutions, from Angular and React interfaces to Java (Spring Boot) and Laravel APIs, to create products that deliver real results.',
       seeProjects:'View projects',
       downloadCV: 'Download CV',
       cvFile:     '/CV_Bruno_Castillo_Robles_EN.pdf',
@@ -194,7 +195,7 @@ export const translations = {
       featured:   'Featured platforms',
       caseStudy:  'View case study',
       clients:    'Client websites',
-      clientsSub: 'Sites developed and maintained for real companies within',
+      clientsSub: 'Websites of real companies I worked on as part of',
     },
     detail: {
       back:       'Back to projects',
@@ -207,6 +208,7 @@ export const translations = {
       modules:    'Main modules',
       highlights: 'Architecture & best practices',
       tech:       'Tech stack',
+      team:       'Development team',
       gallery:    'Platform screenshots',
       galleryNote:'Screenshots taken with demo data.',
       ctaTitle:   'Need a platform like this?',

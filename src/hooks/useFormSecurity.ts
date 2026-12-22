@@ -61,17 +61,10 @@ export function registerSubmission(): void {
 }
 
 // ── Sanitización ─────────────────────────────────────────────────────────────
-// Elimina HTML, scripts y caracteres peligrosos
+// Quita < y > (igual que la función del servidor). No se convierten comillas ni
+// barras en entidades: EmailJS ya escapa las variables de la plantilla.
 export function sanitize(input: string): string {
-  return input
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#x27;')
-    .replace(/\//g, '&#x2F;')
-    .replace(/javascript:/gi, '')
-    .replace(/on\w+=/gi, '')       // elimina onclick=, onload=, etc.
-    .trim();
+  return input.replace(/[<>]/g, '').trim();
 }
 
 // ── Validación ───────────────────────────────────────────────────────────────
@@ -99,39 +92,40 @@ export function validateForm(form: {
   from_email: string;
   subject: string;
   message: string;
-}): ValidationResult {
+}, lang: 'es' | 'en' = 'es'): ValidationResult {
+  const m = (es: string, en: string) => (lang === 'es' ? es : en);
   const errors: Record<string, string> = {};
 
   // Nombre
   if (!form.from_name.trim()) {
-    errors.from_name = 'El nombre es requerido.';
+    errors.from_name = m('El nombre es requerido.', 'Name is required.');
   } else if (form.from_name.trim().length < 2) {
-    errors.from_name = 'El nombre debe tener al menos 2 caracteres.';
+    errors.from_name = m('El nombre debe tener al menos 2 caracteres.', 'Name must be at least 2 characters.');
   } else if (form.from_name.trim().length > 80) {
-    errors.from_name = 'El nombre no puede superar los 80 caracteres.';
+    errors.from_name = m('El nombre no puede superar los 80 caracteres.', 'Name cannot exceed 80 characters.');
   }
 
   // Email
   if (!form.from_email.trim()) {
-    errors.from_email = 'El email es requerido.';
+    errors.from_email = m('El email es requerido.', 'Email is required.');
   } else if (!EMAIL_REGEX.test(form.from_email.trim())) {
-    errors.from_email = 'Ingresa un email válido.';
+    errors.from_email = m('Ingresa un email válido.', 'Enter a valid email.');
   }
 
   // Asunto (opcional, pero con límite)
   if (form.subject && form.subject.length > 120) {
-    errors.subject = 'El asunto no puede superar los 120 caracteres.';
+    errors.subject = m('El asunto no puede superar los 120 caracteres.', 'Subject cannot exceed 120 characters.');
   }
 
   // Mensaje
   if (!form.message.trim()) {
-    errors.message = 'El mensaje es requerido.';
+    errors.message = m('El mensaje es requerido.', 'Message is required.');
   } else if (form.message.trim().length < 10) {
-    errors.message = 'El mensaje debe tener al menos 10 caracteres.';
+    errors.message = m('El mensaje debe tener al menos 10 caracteres.', 'Message must be at least 10 characters.');
   } else if (form.message.trim().length > 2000) {
-    errors.message = 'El mensaje no puede superar los 2000 caracteres.';
+    errors.message = m('El mensaje no puede superar los 2000 caracteres.', 'Message cannot exceed 2000 characters.');
   } else if (containsSpam(form.message) || containsSpam(form.subject)) {
-    errors.message = 'El mensaje fue detectado como spam.';
+    errors.message = m('El mensaje fue detectado como spam.', 'The message was flagged as spam.');
   }
 
   return { valid: Object.keys(errors).length === 0, errors };

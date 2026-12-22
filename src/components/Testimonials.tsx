@@ -11,7 +11,7 @@ interface Testimonial {
   name: string;
   role: { es: string; en: string };
   company: string;
-  period: string;
+  period: { es: string; en: string };
   linkedin: string;
   text: { es: string; en: string };
   photo?: string;      // sin foto se muestran las iniciales
@@ -23,7 +23,7 @@ const testimonials: Testimonial[] = [
     name: 'Eddy Iván Quispe Soto',
     role: { es: 'Director de la Escuela de Ingeniería de Sistemas', en: 'Director, Systems Engineering School' },
     company: 'UNJFSC · FIISI',
-    period: 'Ago 2026 – Presente',
+    period: { es: 'Ago 2026 – Presente', en: 'Aug 2026 – Present' },
     linkedin: 'https://www.linkedin.com/in/eddy-iv%C3%A1n-quispe-soto-609a2845/',
     pending: false,
     text: {
@@ -35,7 +35,7 @@ const testimonials: Testimonial[] = [
     name: 'Carlos Orlando Claros Vasquez',
     role: { es: 'Supervisor de Prácticas Pre Profesionales', en: 'Internship Supervisor' },
     company: 'UNJFSC · Escuela de Ingeniería de Sistemas',
-    period: 'Ago 2026 – Presente',
+    period: { es: 'Ago 2026 – Presente', en: 'Aug 2026 – Present' },
     linkedin: 'https://www.linkedin.com/in/carlos-orlando-claros-vasquez-8054a2136/',
     photo: fotoCarlos,
     pending: false,
@@ -48,7 +48,7 @@ const testimonials: Testimonial[] = [
     name: 'Brenda Nicole Tasayco Saravia',
     role: { es: 'Líder de Talento Humano', en: 'Human Talent Leader' },
     company: 'Consigue Ventas',
-    period: 'Mar 2025 – Mar 2026',
+    period: { es: 'Mar 2025 – Mar 2026', en: 'Mar 2025 – Mar 2026' },
     linkedin: 'https://www.linkedin.com/in/brenda-nicole/',
     photo: fotoBrenda,
     pending: false,
@@ -61,7 +61,7 @@ const testimonials: Testimonial[] = [
     name: 'Maria Trigoso Loza',
     role: { es: 'Líder de Talento Humano', en: 'Human Talent Leader' },
     company: 'Consigue Ventas',
-    period: 'Mar 2026 – Presente',
+    period: { es: 'Mar 2026 – Jun 2026', en: 'Mar 2026 – Jun 2026' },
     linkedin: 'https://www.linkedin.com/in/maria-trigoso-loza-a22748265/',
     photo: fotomaria,
     pending: false,
@@ -74,7 +74,7 @@ const testimonials: Testimonial[] = [
     name: 'Martín Alonso Andrés Puertas Cuadros',
     role: { es: 'Líder de Tecnología', en: 'Technology Leader' },
     company: 'Consigue Ventas',
-    period: 'Ene 2025 – Presente',
+    period: { es: 'Ene 2025 – Jun 2026', en: 'Jan 2025 – Jun 2026' },
     linkedin: 'https://www.linkedin.com/in/martin-alonso-andres-puertas-cuadros/',
     photo: fotoMartin,
     pending: false,
@@ -87,7 +87,7 @@ const testimonials: Testimonial[] = [
     name: 'Victor Jesus Nontol Nureña',
     role: { es: 'Corresponsable de Desarrollo de Software', en: 'Software Development Co-Lead' },
     company: 'Consigue Ventas',
-    period: '30 Mar 2026 – Presente',
+    period: { es: '30 Mar – Jun 2026', en: 'Mar 30 – Jun 2026' },
     linkedin: 'https://www.linkedin.com/in/victor-jesus-nontol-nure%C3%B1a-8b4891367/',
     photo: fotoVictor,
     pending: false,
@@ -138,7 +138,7 @@ const TestiCard: React.FC<{ item: Testimonial; isActive: boolean; onClick: () =>
           <div className="testi-card__name">{item.name}</div>
           <div className="testi-card__role">{item.role[lang]}</div>
           <div className="testi-card__company">{item.company}</div>
-          <span className="testi-card__period-badge">{item.period}</span>
+          <span className="testi-card__period-badge">{item.period[lang]}</span>
         </div>
       </div>
 
